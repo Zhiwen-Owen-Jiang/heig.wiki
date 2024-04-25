@@ -2,7 +2,7 @@ Before getting started, make sure you have successfully built the environment an
 ```
 python heig.py -h
 ```
-This tutorial will introduce how to preprocess GWAS summary statistics of LDRs and non-imaging traits. The main purpose of this step is to avoid repetitively reading and processing raw data in following analyses. To replicate the results, you will use GWAS summary statistics of 19 LDRs for the superior fronto-occipital fasciculus. Each file contains summary statistics of approximately 460,000 genotype array SNPs that were estimated by using the UK Biobank data (n=33,000). These files are under the diretory `example/input/ldr_sumstats/`. Additionally, a subset of GWAS summary statistics of ADHD obtained from [link](https://pgc.unc.edu/for-researchers/download-results/) will be used as an example of non-imaging traits. The file is placed at `example/input/misc/ADHD2022_iPSYCH_deCODE_PGC_subset.meta`.
+This tutorial will introduce how to preprocess GWAS summary statistics of LDRs and non-imaging traits. The main purpose of this step is to avoid repetitively reading and processing raw data in following analyses. And more importantly, to get the standard file format and reduce file size then we can share the summary statistics to the community. To replicate the results, you will use GWAS summary statistics of 19 LDRs for the superior fronto-occipital fasciculus. Each file contains summary statistics of approximately 460,000 genotype array SNPs that were estimated by using the UK Biobank data (n=33,000). These files are under the diretory `example/input/ldr_sumstats/` (253 MB). Additionally, a subset of GWAS summary statistics of ADHD obtained from [link](https://pgc.unc.edu/for-researchers/download-results/) will be used as an example of non-imaging traits. The file is placed at `example/input/misc/ADHD2022_iPSYCH_deCODE_PGC_subset.meta` (25 MB).
 
 ### Doing analysis
 We run the following command for preprocessing LDR GWAS summary statistics:
@@ -88,7 +88,7 @@ Removed 29335 non SNPs and strand-ambiguous SNPs.
 Removed 0 SNPs with N < 22214.
 432153 SNPs remaining after pruning.
 ```
-We move on to the end of the log file. The processed summary statistics were saved in `.sumstats` and the meta data was saved in `.snpinfo`.
+We move on to the end of the log file. The processed summary statistics were saved in `.sumstats` and the meta data was saved in `.snpinfo`. The total file size is 140 MB.
 ```
 Save the processed summary statistics to example/output/sumstats/FA_SFO_phase123_white_unrel0.05.sumstats and example/output/sumstats/FA_SFO_phase123_white_unrel0.05.snpinfo
 
@@ -133,3 +133,4 @@ Save the processed summary statistics to example/output/sumstats/adhd.sumstats a
 Analysis finished at Thu Apr 25 16:02:42 2024
 Total time elapsed: 1.32s
 ```
+The total file size is 8.8 MB.
