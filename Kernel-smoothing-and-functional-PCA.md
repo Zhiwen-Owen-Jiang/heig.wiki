@@ -4,7 +4,7 @@ python heig.py -h
 ```
 
 # Kernel smoothing
-The first step in HEIG is using kernel smoothing to remove noise in images. To replicate the analysis in this step, you will use the 1000 simulated images of the cingulum (cingulate gyrus) under directory `example/input/images/` (all tutorial data can be downloaded here). The total file size is 248 MB.
+The first step in HEIG is using kernel smoothing to remove noise in images. To replicate the analysis in this step, you will use the 1000 simulated images of the cingulum (cingulate gyrus) under directory `example/input/images/`. The total file size is 248 MB.
 
 ## Doing analysis
 We run the following command for kernel smoothing:
