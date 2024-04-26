@@ -47,7 +47,7 @@ heig.py \
 
 `--ld-regu` specifies regularization levels. For genotype array SNPs, we recommend using `0.85,0.80` for heritability and genetic correlation, and `0.75,0.70` for cross-trait genetic correlation. For imputed SNPs, we recommend using `0.98,0.95` for heritability and genetic correlation, and `0.90,0.85` for cross-trait genetic correlation. 
 
-Additional flags include `--keep` for specifying a list of subjects and `--extract` for specifying a list of SNPs. Refer to basic options for details.
+Additional flags include `--keep` for specifying a list of subjects and `--extract` for specifying a list of SNPs. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details.
 
 ### Reading the log
 The first section is the masthead and the arguments we specified.
