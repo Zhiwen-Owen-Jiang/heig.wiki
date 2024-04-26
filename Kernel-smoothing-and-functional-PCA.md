@@ -21,7 +21,7 @@ Prior to loading into HEIG, all images should be appropriately preprocessed such
 
 HEIG supports all commonly used image formats that can be loaded using `nibabel.load()`, including `NIfTI`, `MGZ`, and `GIFTI`, etc. HEIG also supports FreeSurfer morphometry data that can be loaded using `nibabel.freesurfer.read_morph_data()`, for which an additional FreeSurfer surface mesh data is required for coordinates, specified by `--surface-mesh`.
 
-Additional flags for kernel smoothing include `--bw-opt` and `--keep`. `--bw-opt` tells HEIG the optimal bandwidth so that HEIG can skip the bandwidth selection procedure and significantly speed up the analysis. For images with any dimension, just specify a single positive number (e.g. `--bw-opt 0.5`), since we assume that the bandwidths for all dimensions are the same. `--keep` speficies IDs of subjects to include in the analysis. Refer to basic options for details.
+Additional flags for kernel smoothing include `--bw-opt` and `--keep`. `--bw-opt` tells HEIG the optimal bandwidth so that HEIG can skip the bandwidth selection procedure and significantly speed up the analysis. For images with any dimension, just specify a single positive number (e.g. `--bw-opt 0.5`), since we assume that the bandwidths for all dimensions are the same. `--keep` speficies IDs of subjects to include in the analysis. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details.
 
 ## Reading the log
 The first section is the masthead and the arguments we specified.
@@ -116,7 +116,7 @@ heig.py \
 ```
 where we computed 15 components and all of them are LDRs.
 
-Additional flag for `--fpca` is `--keep`, which speficies IDs of subjects to include in the analysis. Refer to basic options for details.
+Additional flag for `--fpca` is `--keep`, which speficies IDs of subjects to include in the analysis. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details.
 
 ## Reading the log
 This first section is the masthead and the arguments we specified.
