@@ -141,7 +141,7 @@ heig.py \
 --inner-ldr example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy \
 --range 13:81000000,13:82000000 \
 ```
-In this case, we used the flag `--range` to specify a segment of chromosome, which means from position `81000000` to `82000000` on the `chromosome 13`. All SNPs included in the segment were analyzed. Note that the start chromosome and end chromosome must be the same. Alternatively, we can use flag `--extract` to specify a list of SNPs by rsID. Refer to basic options for details.
+In this case, we used the flag `--range` to specify a segment of chromosome, which means from position `81000000` to `82000000` on the `chromosome 13`. All SNPs included in the segment were analyzed. Note that the start chromosome and end chromosome must be the same. Alternatively, we can use flag `--extract` to specify a list of SNPs by rsID. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details.
 
 The log file is self-contained.
 ```
