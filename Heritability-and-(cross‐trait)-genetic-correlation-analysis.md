@@ -29,7 +29,7 @@ heig.py \
 
 `--ld-inv` specifies the prefix of LD inverse matrix. Usually the LD matrix is separately estimated for each chromosome. Use the syntax `rand_10ksub_chr{1:22}_unrel_ld_inv_prop80` to represent `rand_10ksub_chr1_unrel_ld_inv_prop80` to `rand_10ksub_chr22_unrel_ld_inv_prop80`, 22 files in total. Similarly `--ld` specifies the prefix of LD matrix.
 
-Addtionally, `--extract` can specify a list of SNPs saved in a file. Refer to basic options for details. `--heri-only` is a flag that tells HEIG only estimates heritability and skips genetic correlation.
+Addtionally, `--extract` can specify a list of SNPs saved in a file. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details. `--heri-only` is a flag that tells HEIG only estimates heritability and skips genetic correlation.
 
 ### Reading the log
 The first section is the masthead and the arguments we specified.
