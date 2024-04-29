@@ -15,7 +15,7 @@ Due to privacy issue, we cannot share individual level genetic data for this tut
 1   7247335 9365199
 1   9365199 10806984
 ``` 
-where the first column is chromosome, the second column is start position and the third column is end position. Note that the annotation file and the genotype data should use the same assembly (e.g. GRCh37). If not, try to use [this tool](https://useast.ensembl.org/info/website/tutorials/grch37.html#:~:text=GRCh38%20is%20an%20improved%20representation,corrected%20and%20centromere%20sequences%20modelled.) to convert coordinates. This [website](https://bitbucket.org/nygcresearch/ldetect-data/src/master/) provides annotation files under GRCh 37 for European, African and Asian populations. This [paper](https://www.biorxiv.org/content/10.1101/2022.03.04.483057v1) provides LD blocks under GRCh 38 for European populations. 
+where the first column is chromosome, the second column is start position and the third column is end position. Note that the annotation file and the genotype data should use the same assembly (e.g. GRCh37). If not, try to use [this tool](https://useast.ensembl.org/info/website/tutorials/grch37.html#:~:text=GRCh38%20is%20an%20improved%20representation,corrected%20and%20centromere%20sequences%20modelled.) to convert coordinates. This [website](https://bitbucket.org/nygcresearch/ldetect-data/src/master/) provides annotation files under GRCh37 for European, African and Asian populations. This [paper](https://www.biorxiv.org/content/10.1101/2022.03.04.483057v1) provides LD blocks under GRCh38 for European populations. 
 
 ## Quality control
 Quality control is important for the performance of estimator. We removed SNPs using `PLINK2`:
