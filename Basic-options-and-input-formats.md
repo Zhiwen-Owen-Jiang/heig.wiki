@@ -1,8 +1,8 @@
 This panel introduces basic options and input formats for HEIG.
 
-* `--keep <filename>`
+* `--keep <filename1>,<filename2>`
 
-`--keep` is to specify a space/tab-delimited text file with subject IDs. The file can be either with or without header line. The file can have multiple columns, but the first two columns must be `FID` and `IID`. HEIG only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. An example of valid files:
+`--keep` is to specify one or multiple space/tab-delimited text files with subject IDs. Multiple files should be separated by comma. The file can be either with or without header line, and can have multiple columns, but the first two columns must be `FID` and `IID`. HEIG only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. An example of valid files:
 ```
 1000016 1000016 1001.0                                                                                              
 1000021 1000021 1001.0
@@ -13,9 +13,9 @@ This panel introduces basic options and input formats for HEIG.
 1000070 1000070 1001.0
 ```
 
-* `--extract <filename>`
+* `--extract <filename1>,<filename2>`
 
-`--extract` is to specify a space/tab-delimited text file with SNPs. The file can be either with or without header line. The file can have multiple columns, but the first column must be `SNP`. HEIG only reads the first column and ignores others. Each row must contain only one SNP. An example of valid files:
+`--extract` is to specify one or multiple space/tab-delimited text files with SNPs. Multiple files should be separated by comma. The file can be either with or without header line, and can have multiple columns, but the first column must be `rsID`. HEIG only reads the first column and ignores others. Each row must contain only one SNP. An example of valid files:
 ```
 rs11780869                                                                                                          
 rs2003497
