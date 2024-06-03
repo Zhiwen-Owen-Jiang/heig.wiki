@@ -1,7 +1,5 @@
-Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. To check it, nevigate to the directory and type
-```
-python heig.py -h
-```
+Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. 
+
 This tutorial will introduce how to preprocess GWAS summary statistics of LDRs and non-imaging traits. The main purpose of this step is to avoid repetitively reading and processing raw data in following analyses. And more importantly, to get the standard file format and reduce file size then we can share the summary statistics to the community. To replicate the results, you will use GWAS summary statistics of 19 LDRs for the superior fronto-occipital fasciculus. Each file contains summary statistics of approximately 460,000 genotype array SNPs that were estimated by using the UK Biobank data (n=33,000). These files are under the diretory `example/input/ldr_sumstats/` (253 MB). Additionally, a subset of GWAS summary statistics of ADHD obtained from [link](https://pgc.unc.edu/for-researchers/download-results/) will be used as an example of non-imaging traits. The file is placed at `example/input/misc/ADHD2022_iPSYCH_deCODE_PGC_subset.meta` (25 MB).
 
 ### Doing analysis
@@ -25,6 +23,8 @@ heig.py \
 `--ldr-gwas` specifies all LDR GWAS summary statistic files using the shortcut `{0:18}`, which means from `FA_SFO_phase123_white_unrel0.05.0.glm.linear.gz` up to `FA_SFO_phase123_white_unrel0.05.18.glm.linear.gz`, 19 files in total.
 
 `--n-col` specifies the sample size column; `--chr-col` speficies the chromosome column; `--pos-col` specifies the position column; `--a1-col` speficies the effective allele column; `--a2-col` speficies the non-effective allele column; `--effect-col` specifies the genetic effect column along with the null value. Since imaging data is always continuous, then the null values is always 0. `--se-col` speficies the standard error column. ALL above columns except for `--n-col` are required. An alternative way to provide sample size is using flag `--n`, which directly tells HEIG the sample size.
+
+Addtionally (not shown in this example), `--fast_sumstats` is a flag for the fast vertion of preprocessing LDR summary statistics, where only the first LDR GWAS file will be checked, and HEIG will directly extract valid SNPs from the following files. 
 
 We run the following command for preprocessing ADHD GWAS summary statistics:
 ```
@@ -79,6 +79,7 @@ The following sections printed the detailed steps of processing each file. Speci
 ```
 Reading and processing 19 LDR GWAS summary statistics files ...
 
+GWAS file 1
 Median value of EFFECT is -0.0, which is reasonable.
 Pruning SNPs for example/input/ldr_sumstats/FA_SFO_phase123_white_unrel0.05.0.glm.linear.gz ...
 461488 SNPs in the raw data.
@@ -92,8 +93,8 @@ We move on to the end of the log file. The processed summary statistics were sav
 ```
 Save the processed summary statistics to example/output/sumstats/FA_SFO_phase123_white_unrel0.05.sumstats and example/output/sumstats/FA_SFO_phase123_white_unrel0.05.snpinfo
 
-Analysis finished at Wed Apr 24 16:43:09 2024
-Total time elapsed: 41.41s 
+Analysis finished at Fri May 31 00:21:44 2024
+Total time elapsed: 23.57s
 ```
 Similarly, for ADHD summary statistics, we have the log
 ```
@@ -130,7 +131,7 @@ Removed 11061 SNPs with N < 150356.
 
 Save the processed summary statistics to example/output/sumstats/adhd.sumstats and example/output/sumstats/adhd.snpinfo
 
-Analysis finished at Thu Apr 25 16:02:42 2024
-Total time elapsed: 1.32s
+Analysis finished at Fri May 31 00:20:52 2024
+Total time elapsed: 1.95s 
 ```
 The total file size is 8.8 MB.
