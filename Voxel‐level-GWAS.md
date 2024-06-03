@@ -1,14 +1,12 @@
-Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. To check it, nevigate to the directory and type
-```
-python heig.py -h
-```
+Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. 
+
 This tutorial will compute voxel-level GWAS results. To replicate the analysis, you will use the preprocessed LDR GWAS summary statistics of the superior fronto-occipital fasciculus (refer to [Preprocessing GWAS summary statistics](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Preprocessing-GWAS-summary-statistics) for details) at `example/output/sumstats/FA_SFO_phase123_white_unrel0.05.*`, as well as the functional bases at `example/input/misc/FA_SFO_phase123_white_unrel0.05_bases_top39.npy` and the inner product of projected LDRs at `example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy`. The total file size is 140 MB.
 
 ## Scenario 1: screening the whole genome for all voxels
 The first typical scenario of voxel-level GWAS is to capture all the significant variants across all voxels. We run the following command:
 ```
 heig.py \
---voxel-gwas  \
+--voxel-gwas \
 --out example/output/voxelgwas/FA_SFO_phase123_white_unrel0.05_all_voxels_whole_genome \
 --n-ldrs 19 \
 --ldr-sumstats example/output/sumstats/FA_SFO_phase123_white_unrel0.05 \
@@ -46,15 +44,15 @@ heig.py \
 
 Read inner product of LDRs from example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy
 39 bases read from example/input/misc/FA_SFO_phase123_white_unrel0.05_bases_top39.npy
-432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05            
+432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05
 Keep the top 19 components.
 
-Analyzing all SNPs.
+432153 SNP(s) in total.
 Recovering voxel-level GWAS results ...
 Save the output to example/output/voxelgwas/FA_SFO_phase123_white_unrel0.05_all_voxels_whole_genome.txt
 
-Analysis finished at Wed Apr 24 17:04:41 2024
-Total time elapsed: 9.01s
+Analysis finished at Fri May 31 00:22:40 2024
+Total time elapsed: 7.38s
 ```
 We show a snapshot of the output 
 ```
@@ -105,16 +103,16 @@ heig.py \
 
 Read inner product of LDRs from example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy
 39 bases read from example/input/misc/FA_SFO_phase123_white_unrel0.05_bases_top39.npy
-432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05            
+432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05
 Keep the top 19 components.
 
-Keep the voxel 6.
-Analyzing all SNPs.
+Keep the voxel 6.                                                                                                 
+432153 SNP(s) in total.
 Recovering voxel-level GWAS results ...
 Save the output to example/output/voxelgwas/FA_SFO_phase123_white_unrel0.05_whole_genome_voxel6.txt
 
-Analysis finished at Wed Apr 24 17:07:00 2024
-Total time elapsed: 6.63s
+Analysis finished at Fri May 31 00:24:45 2024
+Total time elapsed: 4.52s
 ```
 We show a snapshot of the output 
 ```
@@ -165,15 +163,15 @@ heig.py \
 
 Read inner product of LDRs from example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy
 39 bases read from example/input/misc/FA_SFO_phase123_white_unrel0.05_bases_top39.npy
-432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05            
+432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05
 Keep the top 19 components.
 
-Keep SNPs on chromosome 13 from 81000000 to 82000000.
+94 SNP(s) on chromosome 13 from 81000000 to 82000000.
 Recovering voxel-level GWAS results ...
 Save the output to example/output/voxelgwas/FA_SFO_phase123_white_unrel0.05_chr13_start81000000_end82000000.txt
 
-Analysis finished at Wed Apr 24 17:08:22 2024
-Total time elapsed: 1.77s
+Analysis finished at Fri May 31 00:23:36 2024
+Total time elapsed: 3.68s
 ```
 We show a snapshot of the output 
 ```
