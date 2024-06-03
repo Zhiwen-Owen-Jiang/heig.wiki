@@ -1,8 +1,6 @@
-Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. To check it, nevigate to the directory and type
-```
-python heig.py -h
-```
-This tutorial introduces making an LD matrix and its inverse using genotype array data or imputed genotype data. Currently, HEIG includes only common SNPs (minor allele frequency (MAF) > 0.01) in LD matrix. For subjects with European ancestry, we have estimated LD matrices including 460,000 genotype array SNPs (link) and 1,120,000 HapMap3 SNPs (link), respectively, using the UK Biobank data. If you want to apply HEIG to other populations, you may want to follow this tutorial to make LD matrices.
+Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. 
+
+This tutorial introduces making an LD matrix and its inverse using genotype array data or imputed genotype data. Currently, HEIG includes only common SNPs (minor allele frequency (MAF) > 0.01) in LD matrix. For subjects with European ancestry, we have estimated LD matrices including 460,000 genotype array SNPs (link) and 1,160,000 HapMap3 SNPs (link), respectively, using the UK Biobank data. If you want to apply HEIG to other populations, you may want to follow this tutorial to make LD matrices.
 
 ## Data preparation
 Due to privacy issue, we cannot share individual level genetic data for this tutorial. Suppose we have two genetic datasets in `PLINK` triplets: `data1.bed`, `data1.bim`, `data1.fam`, and `data2.bed`, `data2.bim`, `data2.fam`. The subjects should be unrelated and not overlapped in two datasets. Each dataset cannot be too small. We recommend that the sample size is at least 10 times the largest LD block. In our case, we used 8,400 subjects for genotype array SNPs and 42,000 for HapMap3 SNPs. Additionally, we need an annotation file for LD blocks:
