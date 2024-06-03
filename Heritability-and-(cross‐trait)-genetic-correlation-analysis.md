@@ -1,7 +1,4 @@
-Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. To check it, nevigate to the directory and type
-```
-python heig.py -h
-```
+Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG.
 
 ## Heritability and genetic correlation within images
 HEIG can estimate heritability for each voxel and genetic correlation between a pair of voxels, which displays an atlas of heritability and shared genetic basis between any regions of interest (ROIs). To replicate the analysis, you will use the preprocessed LDR GWAS summary statistics of the superior fronto-occipital fasciculus (refer to [Preprocessing GWAS summary statistics](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Preprocessing-GWAS-summary-statistics) for details) at `example/output/sumstats/FA_SFO_phase123_white_unrel0.05.*`, the bases at `example/input/misc/FA_SFO_phase123_white_unrel0.05_bases_top39.npy`, and the inner product of projected LDRs at `example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy`. Additionally, LD matrix with regularization 85% at `example/input/ldmatrix8580/rand_10ksub_chr{1:22}_unrel_ld_prop85` and LD inverse matrix with regularization 80% at `example/input/ldmatrix8580/rand_10ksub_chr{1:22}_unrel_ld_inv_prop80`. The total file size is 973 MB.
@@ -29,7 +26,7 @@ heig.py \
 
 `--ld-inv` specifies the prefix of LD inverse matrix. Usually the LD matrix is separately estimated for each chromosome. Use the syntax `rand_10ksub_chr{1:22}_unrel_ld_inv_prop80` to represent `rand_10ksub_chr1_unrel_ld_inv_prop80` to `rand_10ksub_chr22_unrel_ld_inv_prop80`, 22 files in total. Similarly `--ld` specifies the prefix of LD matrix.
 
-Addtionally, `--extract` can specify a list of SNPs saved in a file. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details. `--heri-only` is a flag that tells HEIG only estimates heritability and skips genetic correlation.
+Addtionally (not shown in this example), `--extract` can specify a list of SNPs saved in a text file. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details. `--heri-only` is a flag that tells HEIG only estimates heritability and skips genetic correlation.
 
 ### Reading the log
 The first section is the masthead and the arguments we specified.
@@ -60,9 +57,8 @@ Read LD inverse matrix from example/input/ldmatrix8580/rand_10ksub_chr{1:22}_unr
 455996 SNPs read from LD matrix (and its inverse).
 39 bases read from example/input/misc/FA_SFO_phase123_white_unrel0.05_bases_top39.npy
 Read inner product of LDRs from example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy
-Keep the top 19 LDRs.
-
 432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05
+Keep the top 19 LDRs.
 427257 SNPs are common in these files with identical alleles. Extracting them from each file ...
 Aligned genetic effects of summary statistics to the same allele.
 ```
@@ -88,8 +84,8 @@ Min genetic correlation: -0.0415
 
 Save the genetic correlation results to example/output/herigc/FA_SFO_phase123_white_unrel0.05_gc.npz
 
-Analysis finished at Thu Apr 25 20:27:31 2024
-Total time elapsed: 10.56s
+Analysis finished at Thu May 30 23:44:18 2024
+Total time elapsed: 9.92s
 ```
 We show a snapshot of the heritability results
 ```
@@ -187,9 +183,8 @@ Read LD inverse matrix from example/input/ldmatrix7570/rand_10ksub_chr{1:22}_unr
 455996 SNPs read from LD matrix (and its inverse).
 39 bases read from example/input/misc/FA_SFO_phase123_white_unrel0.05_bases_top39.npy
 Read inner product of LDRs from example/input/misc/FA_SFO_phase123_white_unrel0.05_proj_innerldr_top39.npy
-Keep the top 19 LDRs.
-
 432153 SNPs read from LDR summary statistics example/output/sumstats/FA_SFO_phase123_white_unrel0.05
+Keep the top 19 LDRs.
 309338 SNPs read from non-imaging summary statistics example/output/sumstats/adhd
 305652 SNPs are common in these files with identical alleles. Extracting them from each file ...
 Aligned genetic effects of summary statistics to the same allele.
@@ -221,10 +216,10 @@ Min genetic correlation: -0.0843
 
 Save the genetic correlation results to example/output/herigc/FA_SFO_phase123_white_unrel0.05_adhd_overlap_gc.txt
 
-Analysis finished at Thu Apr 25 20:26:34 2024
-Total time elapsed: 7.16s 
+Analysis finished at Thu May 30 23:43:43 2024
+Total time elapsed: 7.94s
 ```
-We show a snapshot of the output which is self-contained.
+We show a snapshot of the output where `GC` means genetic correlation.
 ```
 INDEX   H2  H2_SE   H2_CHISQ    H2_P    GC  GC_SE   GC_CHISQ    GC_P                                            
 1   1.94012e-01 1.11158e-02 3.04633e+02 3.22454e-68 -1.60478e-02    3.97782e-02 1.62757e-01 6.86631e-01
