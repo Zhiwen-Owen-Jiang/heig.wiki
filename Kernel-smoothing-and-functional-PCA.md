@@ -1,7 +1,4 @@
-Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. To check it, nevigate to the directory and type
-```
-python heig.py -h
-```
+Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. 
 
 # Kernel smoothing
 The first step in HEIG is using kernel smoothing to remove noise in images. To replicate the analysis in this step, you will use the 1000 simulated images of the cingulum (cingulate gyrus) under directory `example/input/images/`. The total file size is 248 MB.
@@ -19,7 +16,7 @@ heig.py \
 
 Prior to loading into HEIG, all images should be appropriately preprocessed such that they are registered to the same template. HEIG will NOT check this. All images can be placed under one or more directories. Separate multiple directories by comma, such as `data/image_folder1,data/image_folder2,data/image_folder3`. The naming convention of image is `<ID><suffix>`. For example, images in this tutorial were named as `sxxxx_example_image.nii.gz`, where `sxxxx` (e.g., s1001) is the ID and `_example_image.nii.gz` is the suffix. If images are from different directories, the suffix must be separated specified by comma, such as `suffix1,suffix2,suffix3`. Using the flag `--image-dir` to specify the directory(s) and flag `--image-suffix` to specify the suffix(s).
 
-HEIG supports all commonly used image formats that can be loaded using `nibabel.load()`, including `NIfTI`, `MGZ`, and `GIFTI`, etc. HEIG also supports FreeSurfer morphometry data that can be loaded using `nibabel.freesurfer.read_morph_data()`, for which an additional FreeSurfer surface mesh data is required for coordinates, specified by `--surface-mesh`.
+HEIG supports `NIfTI` and `CIFTI2` imaging format. For `CIFTI2` surface data, a `GIFTI` (`--gifti`) data is required for the geometry. HEIG also supports FreeSurfer morphometry data that can be loaded using `nibabel.freesurfer.read_morph_data()`, for which an additional FreeSurfer surface mesh data is required for coordinates, specified by `--surface-mesh`.
 
 Additional flags for kernel smoothing include `--bw-opt` and `--keep`. `--bw-opt` tells HEIG the optimal bandwidth so that HEIG can skip the bandwidth selection procedure and significantly speed up the analysis. For images with any dimension, just specify a single positive number (e.g. `--bw-opt 0.5`), since we assume that the bandwidths for all dimensions are the same. `--keep` speficies IDs of subjects to include in the analysis. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details.
 
@@ -75,8 +72,8 @@ Finally, the both the raw images and smoothed images will be save in `HDF5` form
 Save the raw images to example/output/images/example_raw_images.h5
 Save the smoothed images to example/output/images/example_raw_images.h5
 
-Analysis finished at Wed Apr 24 14:44:02 2024
-Total time elapsed: 3.0m:11.469999999999999s  
+Analysis finished at Fri May 31 00:19:33 2024
+Total time elapsed: 1.0m:11.709999999999994s 
 ```
 
 # Functional PCA
@@ -153,7 +150,8 @@ After obtained the functional bases for 23 components, HEIG read the raw images 
 ```
 Read raw images from example/output/images/example_raw_images.h5 and construct 23 LDRs.
 Read covariates from example/input/misc/covar.txt
-0 row(s) with missing or infinite values were removed.
+Removed 0 duplicated subjects.
+Removed 0 row(s) with missing or infinite values.
 1000 common subjects in these files.
 2 categorical variables provided by --cat-covar-list.
 15 fixed effects in the covariates (including the intercept).
@@ -167,8 +165,8 @@ Save the projected inner product of LDRs to example/output/ldr/example_all_inner
 Save the top 23 bases to example/output/ldr/example_all_bases_top23.npy
 Save the top 594 eigenvalues to example/output/ldr/example_all_eigenvalues_top594.npy
 
-Analysis finished at Thu Apr 25 14:47:21 2024
-Total time elapsed: 0.35s 
+Analysis finished at Thu May 30 23:38:04 2024
+Total time elapsed: 3.4s
 ```
 The raw LDR file is tab-delimited with the first two columns `FID` and `IID`, and the following columns the LDRs. It can be used as traits in external GWAS software, such as `PLINK` and `REGENIE`. Keep in mind that the subjects and covariates used in GWAS should be identical to those included in the PCA.
 
