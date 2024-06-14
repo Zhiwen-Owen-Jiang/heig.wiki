@@ -104,7 +104,7 @@ The genetic correlation estimates are saved as the lower triangle part of the fu
 ```python
 import numpy as np
 
-def get_2d_matrix(n_voxels, tril):
+def get_2d_matrix(n_voxels, tril, gc=True):
     """
     Recovering the full matrix from the lower triangle part w/o the diagonal
     
@@ -112,6 +112,7 @@ def get_2d_matrix(n_voxels, tril):
     ____________
     n_voxels: the number of voxels in the original image
     tril: the lower triangle part w/o the diagonal
+    gc: True: it is a genetic correlation matrix; False: it is a standard error matrix
 
     Returns:
     _________
@@ -121,12 +122,15 @@ def get_2d_matrix(n_voxels, tril):
     matrix = np.zeros((n_voxels, n_voxels))
     matrix[np.tril_indices(n_voxels, k = -1)] = tril
     matrix = matrix + matrix.T
-    np.fill_diagonal(matrix, 1)
+    if gc:
+        np.fill_diagonal(matrix, 1)
+    else:
+        np.fill_diagonal(matrix, 0)
     return matrix
 
 data = np.load('example/output/herigc/FA_SFO_phase123_white_unrel0.05_gc.npz')
-gc = get_2d_matrix(193, data['gc']) # in total 193 voxels
-se = get_2d_matrix(193, data['se']) # in total 193 voxels
+gc = get_2d_matrix(193, data['gc'], gc=True) # in total 193 voxels
+se = get_2d_matrix(193, data['se'], gc=False) # in total 193 voxels
 ```
 The total file size is less than 1 MB.
 
