@@ -2,7 +2,7 @@ Before getting started, make sure you have successfully built the environment an
 ```
 python heig.py -h
 ```
-This panel introduces visualization for voxelwise results. To replicate the procedure, you will use files under `example/input/visualization` and code under `misc` in [Github](https://github.com/Zhiwen-Owen-Jiang/heig). The total file size is 2.7 MB.
+This panel introduces visualization for voxelwise results. To replicate the procedure, you will use files under `example/input/visualization` and code under [visualization_code](https://github.com/Zhiwen-Owen-Jiang/heig/tree/pub/misc/visualization_code). The total file size is 2.7 MB.
 
 ## Visualization in VTK
 For surface data, we visualize the results in VTK. We run the following command
