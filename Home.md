@@ -2,4 +2,4 @@ Welcome to the HEIG wiki. HEIG is a statistical framework for efficient joint an
 
 Currently, HEIG has six major analysis modules, including kernel smoothing, functional PCA, summary statistics preprocessing, voxelwise GWAS, LD matrix construction, and heritability and (cross-trait) genetic correlation analysis. We also provide an introduction to visualizing the analysis results for the human brain. The [FAQ](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/FAQ) answers common questions on HEIG.
 
-To replicate the analyses showed in the tutorial, you can download the example data at [Zenodo](https://zenodo.org/records/11075259). The total file size is 1.8 GB.
+To replicate the analyses showed in the tutorial, you can download the example data at [Zenodo](https://zenodo.org/records/12127759). The total file size is 1.8 GB.
