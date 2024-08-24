@@ -31,7 +31,7 @@ rs3008295
 
 * `--covar <filename>`
 
-`--covar` is to specify a space/tab-delimited text file of covariates. The file must have a header line with the first two columns being `FID` and `IID`. Duplicated column names are not allowed. The file can be compressed with suffix `.gz` or `.bz2`. An example of valid files:
+`--covar` is to specify a space/tab-delimited text file of covariates. The file must have a header line with the first two columns being `FID` and `IID`. Duplicated column names are not allowed. Missing values can be coded as `-9`, `NONE`, `.`, or `NA`, but should not be left blank. The file can be compressed with suffix `.gz` or `.bz2`. An example of valid files:
 ```
 FID IID age sex imaging_site    pc1 pc2 pc3 pc4 pc5 pc6 pc7 pc8 pc9 pc10                                                
 s1000   s1000   59  1   b   -0.4010502469896386 -1.3977556383405239 -1.1989531741168893 -0.31168971927976885    0.3192321995265252  0.9685769022718186  1.8326018231975845  -0.6346419945322742 0.3363193064868467  -0.7897244424911196
