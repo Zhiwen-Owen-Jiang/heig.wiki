@@ -1,31 +1,31 @@
-Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. 
+Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. The current tutoral is compatible with HEIG (v.1.1.0).
 
-# Kernel smoothing
-The first step in HEIG is using kernel smoothing to remove noise in images. To replicate the analysis in this step, you will use the 1000 simulated images of the cingulum (cingulate gyrus) under directory `example/input/images/`. The total file size is 248 MB.
+To replicate the analysis in this step, you will use the organized images of the cingulum (cingulate gyrus) at `output/images/example_images.h5`. Refer to [Reading images](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Reading-images) for detail. The total file size is 2.4 MB.
 
 ## Doing analysis
-We run the following command for kernel smoothing:
+We run the following command:
 ```
 heig.py \
---kernel-smooth  \
---out example/output/images/example \
---image-dir example/input/images/ \
---image-suffix _example_image.nii.gz \
+--fpca \
+--out output/fpca/example \
+--image output/images/example_images.h5 \
+--threads 4 \
+--all-pc \
 ```
-`--kernel-smooth` is the main flag for kernel smoothing and `--out` specifies the prefix of output. 
+`--fpca` is the main flag for functional PCA and `--out` specifies the prefix of output. 
 
-Prior to loading into HEIG, all images should be appropriately preprocessed such that they are registered to the same template. HEIG will NOT check this. All images can be placed under one or more directories. Separate multiple directories by comma, such as `data/image_folder1,data/image_folder2,data/image_folder3`. The naming convention of image is `<ID><suffix>`. For example, images in this tutorial were named as `sxxxx_example_image.nii.gz`, where `sxxxx` (e.g., s1001) is the ID and `_example_image.nii.gz` is the suffix. If images are from different directories, the suffix must be separated specified by comma, such as `suffix1,suffix2,suffix3`. Using the flag `--image-dir` to specify the directory(s) and flag `--image-suffix` to specify the suffix(s).
+`--image` specifies the organized image file.
 
-HEIG supports `NIfTI` and `CIFTI2` imaging format. For `CIFTI2` surface data, a `GIFTI` (`--gifti`) data is required for the geometry. HEIG also supports FreeSurfer morphometry data that can be loaded using `nibabel.freesurfer.read_morph_data()`, for which an additional FreeSurfer surface mesh data is required for coordinates, specified by `--surface-mesh`.
+`--all-pc` is a flag to compute all PCs.
 
-Additional flags for kernel smoothing include `--bw-opt` and `--keep`. `--bw-opt` tells HEIG the optimal bandwidth so that HEIG can skip the bandwidth selection procedure and significantly speed up the analysis. For images with any dimension, just specify a single positive number (e.g. `--bw-opt 0.5`), since we assume that the bandwidths for all dimensions are the same. `--keep` speficies IDs of subjects to include in the analysis. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details.
+Additional flags include `--bw-opt`, `--keep`, and `--n-ldrs`. `--bw-opt` tells HEIG the optimal bandwidth so that HEIG can skip the bandwidth selection procedure and significantly speed up the analysis. For images with any dimension, just specify a single positive number (e.g. `--bw-opt 0.5`), since we assume that the bandwidths for all dimensions are the same. `--keep` speficies IDs of subjects to include in the analysis. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details. `--n-ldrs` specifies the specific number of PCs to compute, which is useful when computing only top PCs.
 
 ## Reading the log
 The first section is the masthead and the arguments we specified.
 ```
-******************************************************************************
-* Highly-Efficient Imaging Genetics (HEIG)
-* Version 1.0.0
+******************************************************************************                                                                            
+* Highly Efficient Imaging Genetics (HEIG)
+* Version 1.1.0
 * Zhiwen Jiang and Hongtu Zhu
 * Department of Biostatistics, University of North Carolina at Chapel Hill
 * GNU General Public License v3
@@ -33,141 +33,61 @@ The first section is the masthead and the arguments we specified.
 ******************************************************************************
 
 heig.py \
---kernel-smooth  \
---out example/output/images/example \
---image-dir example/input/images/ \
---image-suffix _example_image.nii.gz \
+--fpca \
+--out output/fpca/example \
+--image output/images/example_images.h5 \
+--threads 4 \
+--all-pc \
 ```
-The next section prints out the sample size and resolution of images which is the number of voxels with non-zero values. And the bandwidth candidates (each row is a candidate), for which HEIG will select the optimal one using generalized cross validation (GCV). Note that we used a 3D bandwidth since the images were 3D.
+The next section prints out the bandwidth candidates (each row is a candidate), from which HEIG selected the optimal one using generalized cross validation (GCV). Note that we used a 3D bandwidth since the images were 3D.
 ```
-1000 subjects and 594 voxels are included in the imaging data.
-Doing kernel smoothing using the local linear method ...
+Using 4 thread(s) in analysis.
+WARNING: computing all principal components might be very time and memory consuming when images are of high resolution.
+1000 subjects and 594 voxels (vertices) read from output/images/example_images.h5
+Using 1000 subjects.
+
+Doing kernel smoothing ...
 Selecting the optimal bandwidth from
-[[0.08  0.08  0.08 ]
- [0.201 0.201 0.201]
+[[0.201 0.201 0.201]
  [0.402 0.402 0.402]
  [0.803 0.803 0.803]
+ [1.205 1.205 1.205]
  [2.008 2.008 2.008]
  [4.016 4.016 4.016]].
 ```
-The following section shows the verbose results for bandwidth selection. Some bandwidth may produce a `NA` because the bandwidth is too small for this case. HEIG selected the bandwidth with the smallest GCV score and then doing kernel smoothing.
+The following section shows the verbose results for bandwidth selection. Some bandwidth may produce a `NA` because the bandwidth is too small for this case. HEIG selected the bandwidth with the smallest GCV score and then did kernel smoothing.
 ```
-Doing generalized cross-validation (GCV) for bandwidth [0.08 0.08 0.08] ...
-The GCV score for bandwidth [0.08 0.08 0.08] is nan.
 Doing generalized cross-validation (GCV) for bandwidth [0.201 0.201 0.201] ...
-The GCV score for bandwidth [0.201 0.201 0.201] is 6339.877.
+The GCV score for bandwidth [0.201 0.201 0.201] is 6339.876.
 Doing generalized cross-validation (GCV) for bandwidth [0.402 0.402 0.402] ...
-The GCV score for bandwidth [0.402 0.402 0.402] is 646.13.
+The GCV score for bandwidth [0.402 0.402 0.402] is 646.130.
 Doing generalized cross-validation (GCV) for bandwidth [0.803 0.803 0.803] ...
 The GCV score for bandwidth [0.803 0.803 0.803] is 407.304.
+Doing generalized cross-validation (GCV) for bandwidth [1.205 1.205 1.205] ...
+The GCV score for bandwidth [1.205 1.205 1.205] is 368.232.
 Doing generalized cross-validation (GCV) for bandwidth [2.008 2.008 2.008] ...
 The GCV score for bandwidth [2.008 2.008 2.008] is 364.327.
 Doing generalized cross-validation (GCV) for bandwidth [4.016 4.016 4.016] ...
 The GCV score for bandwidth [4.016 4.016 4.016] is 393.791.
-The optimal bandwidth is [2.008 2.008 2.008] with GCV score 364.327.                                       
-Doing kernel smoothing using the optimal bandwidth.
+The optimal bandwidth is [2.008 2.008 2.008] with GCV score 364.327.
 ```
-Finally, the both the raw images and smoothed images will be save in `HDF5` format along with the ID and coordinates. Specifically, each ID has two components `FID` and `IID` and for most cases, they are the same. The saved images are of size 4.8 MB and will be used in functional PCA.
+The smoothed images were subjected to functional PCA. HEIG processed images in batch to save memory. Uncomputed eigenvalues were imputed using a B-spline with degree 1. HEIG provided the number of LDRs for preserving varying proportions of image variance for reference. HEIG also calcuated the effective number of independent voxels for multiple hypothesis testing.
 ```
-Save the raw images to example/output/images/example_raw_images.h5
-Save the smoothed images to example/output/images/example_raw_images.h5
-
-Analysis finished at Fri May 31 00:19:33 2024
-Total time elapsed: 1.0m:11.709999999999994s 
-```
-
-# Functional PCA
-The next step is using functional PCA to construct low-dimensional representations (LDRs). To replicate the analysis in this step, you will use the raw and smoothed images produced in the previous step, and an additional covariate file at `example/input/misc/covar.txt`. The total file size is 5 MB.
-
-## Doing analysis
-We run the following command for functional PCA:
-```
-heig.py \
---fpca  \
---out example/output/ldr/example_all \
---image example/output/images/example_raw_images.h5 \
---sm-image example/output/images/example_sm_images.h5 \
---covar example/input/misc/covar.txt \
---cat-covar-list sex,imaging_site \
---prop 0.9 \
---all  \
-```
-`--fpca` is the main flag for functional PCA and `--out` specifies the prefix of output.
-
-`--image` and `--sm-image` specify the directory to the raw image file and smoothed image file, respectively. 
-
-`--covar` specifies the covariate file that will be used in following genome-wide association analysis (GWAS). It should be a space or tab-delimited file with headers, where the headers for the first two columns must be `FID` and `IID`. Intercept should not be included in the file. `--cat-covar-list` specifies categorical covariates each separated by comma.
-
-`--prop 0.9` tells HEIG to capture the top components that cumulatively contribute more than 90% of variance from computed  components. In practice, we suggest preserving at least 80% of variance. `--all` is a flag for computing all components, which is `min(n_subjects, n_voxels)` in the smoothed images. This is the standard procedure to determine the number of LDRs. However, computing all components might be extremely memory and time consuming in some cases. If we have known that the eigenvalues decay fast, it is advisable to compute only a proportion of components and then select the top ones according to `--prop`. To implement this idea, we can either manually specify the number of components to compute using `--n-ldrs` or not raise the flag `--all`. For the latter, HEIG will compute `min(n_subjects, n_voxels) // 2` components for 3D images.
-
-If we do not specify `--prop`, HEIG will output all computed components as the LDRs. For example,
-```
-heig.py \
---fpca  \
---out example/output/ldr/example_part \
---n-ldrs 15 \
---image example/output/images/example_raw_images.h5 \
---sm-image example/output/images/example_sm_images.h5 \
---covar example/input/misc/covar.txt \
---cat-covar-list sex,imaging_site \
-```
-where we computed 15 components and all of them are LDRs.
-
-Additional flag for `--fpca` is `--keep`, which speficies IDs of subjects to include in the analysis. Refer to [Basic options and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Basic-options-and-input-formats) for details.
-
-## Reading the log
-This first section is the masthead and the arguments we specified.
-```
-******************************************************************************                        
-* Highly-Efficient Imaging Genetics (HEIG)
-* Version 1.0.0
-* Zhiwen Jiang and Hongtu Zhu
-* Department of Biostatistics, University of North Carolina at Chapel Hill
-* GNU General Public License v3
-* Correspondence: owenjf@live.unc.edu, zhiwenowenjiang@gmail.com
-******************************************************************************
-
-heig.py \
---fpca  \
---out example/output/ldr/example_all \
---image example/output/images/example_raw_images.h5 \
---sm-image example/output/images/example_sm_images.h5 \
---covar example/input/misc/covar.txt \
---cat-covar-list sex,imaging_site \
---prop 0.9 \
---all  \
-```
-In the next section, HEIG read the smoothed images (actually they were not loaded into RAM) and determined the number of components to compute. The whole imaging data was split into batches for which the batch size was adaptively determined to balance memory usage and accuracy. Since our dataset is small, we used all subjects to do PCA. The 23 components captured 90.4% of variance.
-```
-WARNING: computing all principal components might be very time and memory consuming when images are huge.
-Read smoothed images from example/output/images/example_sm_images.h5
 Doing functional PCA ...
 Computing the top 594 components.
 The smoothed images are split into 1 batch(es), with batch size 1000.
-Approximately 90.4% variance is captured by the top 23 components.
+Imputing uncomputed eigenvalues using a B-spline (degree=1).
+The number of LDRs for preserving varying proportions of image variance:
+0.7   0.75  0.8   0.85  0.9   0.95
+6     8     11    15    23    41  
+The effective number of independent voxels (vertices) is 7.578, which can be used in the Bonferroni p-value threshold (e.g., 0.05/7.578) across all voxels (vertices).
 ```
-After obtained the functional bases for 23 components, HEIG read the raw images and constructed 23 LDRs. Subsequently, HEIG read covariates, removed missing/infinite values, got common subjects in raw images and in covariates, converted categorical variables to indicator variables (i.e., dummy variables), and added the intercept. The covariate effects were removed from LDRs and the inner product was computed.
+The output includes the bases, eigenvalues, and a table for the number of LDRs.
 ```
-Read raw images from example/output/images/example_raw_images.h5 and construct 23 LDRs.
-Read covariates from example/input/misc/covar.txt
-Removed 0 duplicated subjects.
-Removed 0 row(s) with missing or infinite values.
-1000 common subjects in these files.
-2 categorical variables provided by --cat-covar-list.
-15 fixed effects in the covariates (including the intercept).
-Removed covariate effects from LDRs and computed inner product.
-```
-Finally, HEIG calculated the effective number by using eigenvalues estimated in PCA. The outputs include the raw LDRs, projected inner product of LDRs, functional bases, and all estimated eigenvalues.
-```
-The effective number of independent voxels is 7.578, which can be used in the Bonferroni p-value threshold (e.g., 0.05/7.578) across all voxels.
-Save the raw LDRs to example/output/ldr/example_all_ldr_top23.txt
-Save the projected inner product of LDRs to example/output/ldr/example_all_innerldr_top23.npy
-Save the top 23 bases to example/output/ldr/example_all_bases_top23.npy
-Save the top 594 eigenvalues to example/output/ldr/example_all_eigenvalues_top594.npy
+Save the top 594 bases to output/fpca/example_bases_top594.npy
+Save the eigenvalues to output/fpca/example_eigenvalues.npy
+Save the number of LDRs table to output/fpca/example_ldrs_prop_var.txt
 
-Analysis finished at Thu May 30 23:38:04 2024
-Total time elapsed: 3.4s
+Analysis finished at Mon Sep 16 21:24:47 2024
+Total time elapsed: 9.59s
 ```
-The raw LDR file is tab-delimited with the first two columns `FID` and `IID`, and the following columns the LDRs. It can be used as traits in external GWAS software, such as `PLINK` and `REGENIE`. Keep in mind that the subjects and covariates used in GWAS should be identical to those included in the PCA.
-
-The projected inner product of LDRs and the bases will be used in secondary analyses for voxel-level GWAS, heritability and (cross-trait) genetic correlation. 
