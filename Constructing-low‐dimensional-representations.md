@@ -1,6 +1,6 @@
 Before getting started, make sure you have successfully built the environment and installed all dependencies for HEIG. The current tutoral is compatible with HEIG (v.1.1.0).
 
-To replicate the analysis in this step, you will use the organized images of the cingulum (cingulate gyrus) at `output/images/example_images.h5`. Refer to [Reading images](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Reading-images) for detail. You will need bases at `output/fpca/example_bases_top594.npy`. Refer to [Kernel smoothing and functional PCA](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Kernel-smoothing-and-functional-PCA/_edit) for detail. Additionally, a covariate file at `example/input/misc/covar.txt` is required. The total file size is 5 MB.
+To replicate the analysis in this step, you will use the organized images of the cingulum (cingulate gyrus) at `output/images/example_images.h5`. Refer to [Reading images](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Reading-images) for detail. You will need bases at `output/fpca/example_bases_top594.npy`. Refer to [Kernel smoothing and functional PCA](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Kernel-smoothing-and-functional-PCA) for detail. Additionally, a covariate file at `example/input/misc/covar.txt` is required. The total file size is 5 MB.
 
 
 ## Doing analysis
