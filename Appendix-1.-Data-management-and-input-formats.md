@@ -80,4 +80,13 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 
 * `--partition`
 
-`--partition` is to specify a text file of genome partition. The file should be tab or space delimited without header with the first column being chromosome, the second column being the start position, and the third column being the end position. Each row contains only one LD block. 
+`--partition` is to specify a text file of genome partition. The file should be tab or space delimited without header with the first column being chromosome, the second column being the start position, and the third column being the end position. Each row contains only one LD block. We have provided partition files for GRCh37/38 and for subjects of European, African, and Asian ancestry [link](https://github.com/Zhiwen-Owen-Jiang/heig/tree/pub/misc/ld_blocks). An example of valid files:
+```
+1	10583	1892607
+1	1892607	3582736
+1	3582736	4380811
+1	4380811	5913893
+1	5913893	7247335
+1	7247335	9365199
+1	9365199	10806984
+```
