@@ -56,7 +56,7 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 
 * `--coord-txt <filename>`
 
-`--image-txt` is to specify a space/tab-delimited text file of image coordinate data. Header line is not allowed. Each row is the coordinate of a voxel/vertex. The number of rows should be equal to image resolution. The number of columns should be equal to the image dimension. An example of valid files:
+`--coord-txt` is to specify a space/tab-delimited text file of image coordinate data. Header line is not allowed. Each row is the coordinate of a voxel/vertex. The number of rows should be equal to image resolution. The number of columns should be equal to the image dimension. An example of valid files:
 ```
 67  123 91                                                                                                         
 67  124 91
