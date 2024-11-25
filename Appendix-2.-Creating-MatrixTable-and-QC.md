@@ -42,7 +42,7 @@ heig.py \
 ## Notes
 Additional options include:
 
-`--vcf`: `VCF` files, which must have SNP rsID included for [Voxel‐level GWAS reconstruction](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/6.-Voxel%E2%80%90level-GWAS-reconstruction) and [Heritability and (cross‐trait) genetic correlation analysis](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/7.-Heritability-and-(cross%E2%80%90trait)-genetic-correlation-analysis).
+`--vcf`: a `VCF` file, which must have SNP rsID included for [Voxel‐level GWAS reconstruction](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/6.-Voxel%E2%80%90level-GWAS-reconstruction) and [Heritability and (cross‐trait) genetic correlation analysis](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/7.-Heritability-and-(cross%E2%80%90trait)-genetic-correlation-analysis).
 
 `--chr-interval`: A segment of chromosome, e.g. `3:1000000,3:2000000`, representing from chromosome 3 bp 1000000 to chromosome 3 bp 2000000. Cross-chromosome is not allowed. And the end position must be greater than the start position. 
 
