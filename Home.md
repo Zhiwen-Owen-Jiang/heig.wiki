@@ -2,4 +2,4 @@ Welcome to the HEIG wiki. HEIG is a statistical framework for efficient joint an
 
 Currently, HEIG has seven major analysis modules, including reading images, functional PCA, constructing LDRs, LDR GWAS, processing summary statistics, voxelwise GWAS reconstruction, heritability and (cross-trait) genetic correlation analysis. **For beginners, we recommend reading these modules in the above sequence.** We also provide an introduction to visualizing the analysis results for the human brain. The [FAQ](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/FAQ) answers common questions on HEIG.
 
-To replicate the analyses showed in the tutorial, you can download the example data at [Zenodo](https://zenodo.org/uploads/14214075). The total file size is 1.1 GB.
+To replicate the analyses showed in the tutorial, you can download the example data at [Zenodo](https://zenodo.org/records/14214075). The total file size is 1.1 GB.
