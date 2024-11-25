@@ -1,21 +1,24 @@
-This panel introduces basic options and input formats for HEIG.
 
 * `--keep <filename1>,<filename2>`
 
-`--keep` is to specify one or multiple space/tab-delimited text files with subject IDs. Multiple files should be separated by comma. Files can be either with or without header line, and can have multiple columns, but the first two columns must be `FID` and `IID`. HEIG only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. An example of valid files:
+`--keep` is to keep subjects from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Only subjects included in all files are kept (logical and)**. Files can be either with or without header line, and can have multiple columns, but the first two columns represent `FID` and `IID`. **HEIG** only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. An example of valid files:
 ```
-1000016 1000016 1001.0                                                                                              
-1000021 1000021 1001.0
-1000033 1000033 1001.0
-1000049 1000049 1001.0
-1000057 1000057 1003.0
-1000065 1000065 1001.0
-1000070 1000070 1001.0
+1000016 1000016 1101.0                                                                                              
+1000021 1000021 1021.0
+1000033 1000033 1021.0
+1000049 1000049 1000.0
+1000057 1000057 1005.0
+1000065 1000065 1298.0
+1000070 1000070 1020.0
 ```
+
+* `--remove <filename1>,<filename2>`
+
+`--remove` is to remove subjects from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Subjects included in any files are removed (logical or)**. Files can be either with or without header line, and can have multiple columns, but the first two columns represent `FID` and `IID`. **HEIG** only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. The file format is the same as that for `--keep`.
 
 * `--extract <filename1>,<filename2>`
 
-`--extract` is to specify one or multiple space/tab-delimited text files with SNPs. Multiple files should be separated by comma. Files can be either with or without header line, and can have multiple columns, but the first column must be `rsID`. HEIG only reads the first column and ignores others. Each row must contain only one SNP. An example of valid files:
+`--extract` is to extract SNPs from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Only SNPs included in all files are kept (logical and)**. Files can be either with or without header line, and can have multiple columns, but the first column must represent `rsID`. **HEIG** only reads the first column and ignores others. Each row must contain only one SNP. An example of valid files:
 ```
 rs11780869                                                                                                          
 rs2003497
@@ -28,6 +31,11 @@ rs11780918
 rs79144312
 rs3008295
 ```
+
+* `--exclude <filename1>,<filename2>`
+
+`--exclude` is to exclude SNPs from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **SNPs included in any files are excluded (logical or)**. Files can be either with or without header line, and can have multiple columns, but the first column must represent `rsID`. **HEIG** only reads the first column and ignores others. Each row must contain only one SNP. The file format is the same as that for `--extract`.
+
 
 * `--covar <filename>`
 
@@ -44,7 +52,7 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 
 * `--image-txt <filename>`
 
-`--image-txt` is to specify a space/tab-delimited text file of imaging data. The file format requirements are the same as `--covar`.
+`--image-txt` is to specify a space/tab-delimited text file of imaging data or non-imaging phenotype data. Subjects with constant values across all voxels are removed. The other file format requirements are the same as `--covar`.
 
 * `--coord-txt <filename>`
 
@@ -62,7 +70,7 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 
 * `--voxel`
 
-`--voxel` is to specify a subset of voxels in voxel-level GWAS. Voxels should be one-based (the first one is `1`). It can be provided as a single number `--voxel 3`, or multiple numbers `--voxel {1:10}`, which means voxel 1 to 10 (included), or a file `--voxel <filename>`. No header line is allowed. Each row must contain only one voxel. An example of valid files:
+`--voxel` is to specify a subset of voxels in [Voxel‐level GWAS reconstruction](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/6.-Voxel%E2%80%90level-GWAS-reconstruction). Voxels should be one-based (the first one is `1`). It can be provided as a single number `--voxel 3`, or multiple numbers by `--voxel 11,12,13` or `--voxel {11:13}`, which means voxel 11 to 13 (included), or a file `--voxel <filename>`. No header line is allowed. Each row must contain only one voxel. An example of valid files:
 ```
 3
 5
@@ -70,4 +78,6 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 9
 ```
 
+* `--partition`
 
+`--partition` is to specify a text file of genome partition. The file should be tab or space delimited without header with the first column being chromosome, the second column being the start position, and the third column being the end position. Each row contains only one LD block. 
