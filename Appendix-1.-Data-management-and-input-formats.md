@@ -1,20 +1,18 @@
 
 * `--keep <filename1>,<filename2>`
 
-`--keep` is to keep subjects from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Only subjects included in all files are kept (logical and)**. Files can be either with or without header line, and can have multiple columns, but the first two columns represent `FID` and `IID`. **HEIG** only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. An example of valid files:
+`--keep` is to keep subjects from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Only subjects included in all files are kept (logical and)**. Files can be either with or without header line, and can have multiple columns, but the first two columns must represent `FID` and `IID`. **HEIG** only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. An example of valid files:
 ```
 1000016 1000016 1101.0                                                                                              
 1000021 1000021 1021.0
 1000033 1000033 1021.0
 1000049 1000049 1000.0
 1000057 1000057 1005.0
-1000065 1000065 1298.0
-1000070 1000070 1020.0
 ```
 
 * `--remove <filename1>,<filename2>`
 
-`--remove` is to remove subjects from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Subjects included in any files are removed (logical or)**. Files can be either with or without header line, and can have multiple columns, but the first two columns represent `FID` and `IID`. **HEIG** only reads the first two columns and ignores others. Each row must contain only one subject. Any missing values in `FID` or `IID` will cause the subject unmatched. The file format is the same as that for `--keep`.
+`--remove` is to remove subjects from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Subjects included in any files are removed (logical or)**. The file format is the same as that for `--keep`.
 
 * `--extract <filename1>,<filename2>`
 
@@ -25,16 +23,25 @@ rs2003497
 rs10488368
 rs2240379
 rs62486593
-rs2906332
-rs2906345
-rs11780918
-rs79144312
-rs3008295
 ```
 
 * `--exclude <filename1>,<filename2>`
 
-`--exclude` is to exclude SNPs from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **SNPs included in any files are excluded (logical or)**. Files can be either with or without header line, and can have multiple columns, but the first column must represent `rsID`. **HEIG** only reads the first column and ignores others. Each row must contain only one SNP. The file format is the same as that for `--extract`.
+`--exclude` is to exclude SNPs from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **SNPs included in any files are excluded (logical or)**. The file format is the same as that for `--extract`.
+
+
+* `--extract-locus <filename1>,<filename2>`
+`--extract-locus` is to extract SNPs from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **Only SNPs included in all files are kept (logical and)**. Files can be either with or without header line, and can have multiple columns, but the first column must represent locus in format `chr:pos`. Note the genome build should match. **HEIG** only reads the first column and ignores others. Each row must contain only one SNP. An example of valid files:
+```
+5:82768214
+5:82771156
+5:82771383
+5:82731080
+5:82731176                                                                                                       
+```
+
+* `--exclude-locus <filename1>,<filename2>`
+`--exclude-locus` is to exclude SNPs from one or multiple space/tab-delimited text files. Multiple files should be separated by comma. **SNPs included in any files are excluded (logical or)**. The file format is the same as that for `--extract-locus`.
 
 
 * `--covar <filename>`
@@ -68,9 +75,9 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 67  127 91
 ```
 
-* `--voxel`
+* `--voxels`
 
-`--voxel` is to specify a subset of voxels in [Voxel‐level GWAS reconstruction](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/6.-Voxel%E2%80%90level-GWAS-reconstruction). Voxels should be one-based (the first one is `1`). It can be provided as a single number `--voxel 3`, or multiple numbers by `--voxel 11,12,13` or `--voxel {11:13}`, which means voxel 11 to 13 (included), or a file `--voxel <filename>`. No header line is allowed. Each row must contain only one voxel. An example of valid files:
+`--voxels` is to specify a subset of voxels. Voxels should be one-based (the first one is `1`). It can be provided as a single number `--voxel 3`, or multiple numbers by `--voxel 11,12,13` or `--voxel {11:13}`, which means voxel 11 to 13 (included), or a file `--voxel <filename>`. No header line is allowed. Each row must contain only one voxel. An example of valid files:
 ```
 3
 5
@@ -80,7 +87,7 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 
 * `--partition`
 
-`--partition` is to specify a text file of genome partition. The file should be tab or space delimited without header with the first column being chromosome, the second column being the start position, and the third column being the end position. Each row contains only one LD block. We have provided partition files for GRCh37/38 and for subjects of European, African, and Asian ancestry [link](https://github.com/Zhiwen-Owen-Jiang/heig/tree/pub/misc/ld_blocks). An example of valid files:
+`--partition` is to specify a space/tab-delimited text file of genome partition. The file should be tab or space delimited without header with the first column being chromosome, the second column being the start position, and the third column being the end position. Each row contains only one LD block. We have provided partition files for GRCh37/38 and for subjects of European, African, and Asian ancestry [link](https://github.com/Zhiwen-Owen-Jiang/heig/tree/pub/misc/ld_blocks). An example of valid files:
 ```
 1	10583	1892607
 1	1892607	3582736
@@ -90,3 +97,27 @@ s1005   s1005   39  0   b   1.3772395767781787  -0.14630633814274918    -0.14149
 1	7247335	9365199
 1	9365199	10806984
 ```
+
+* `--variant-sets`
+
+`--variant-sets` is a space/tab-delimited text file for gene name and location. The file should not have a header line. The first two columns must be gene name and location, respectively. Each row must contain only one gene. An example of valid files:
+
+```
+ATP8B2  1:154298029-154323783
+IL6R    1:154377669-154441926
+```
+
+* `--general-annot`
+
+`--general-annot` is to specify a space/tab-delimited text file of customized annotations for rare variant analysis. A header line is required and duplicated column names are not allowed. The first column should be `variant`; each variant is in format `chr:pos:ref:alt`. The following columns are annotations. Each annotation should be numerical values and no missing values are allowed. Each row contains only one variant. An example of valid files:
+
+```
+variant annot1  annot2                                                                                                            
+1:154305273:A:G 1   1
+1:154305392:G:A 2   1
+1:154305463:A:G 1   1
+1:154305551:C:T 2   1
+1:154305650:G:A 1   1
+```
+
+
