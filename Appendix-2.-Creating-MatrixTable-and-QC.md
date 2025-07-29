@@ -61,4 +61,4 @@ Additional options include:
 `--keep` and `--remove` for managing subjects (based on `FID` and `IID`), `--extract` and `--exclude` for screening variants (based on SNP rsID), and `--extract-locus` and `--exclude-locus` for screening variants (based on location). Refer to [Data management and input formats](https://github.com/Zhiwen-Owen-Jiang/heig/wiki/Appendix-1.-Data-management-and-input-formats) for details.
 
 ## Output
-- `output/genotype/g1000_eur_1ksnps_qc`: a `hail.MatrixTable` of QCed genotype data.
+- `output/genotype/g1000_eur_1ksnps_qc.mt`: a `hail.MatrixTable` of QCed genotype data.
